@@ -1,0 +1,50 @@
+<app-event-filter (filterChange)="onFilterChange($event)"></app-event-filter>
+
+@if (loading) {
+  <div class="loading">Loading events...</div>
+}
+
+@if (error) {
+  <div class="error">{{ error }}</div>
+}
+
+@if (!loading && !error) {
+  <div class="events-container">
+    <div class="events-header">
+      <h2>Events</h2>
+      <a routerLink="/events/new" class="btn-primary">Create New Event</a>
+    </div>
+
+    @if (events.length === 0) {
+      <div class="no-events">No events found.</div>
+    } @else {
+      <div class="events-list">
+        @for (event of events; track event.id) {
+          <div class="event-card">
+            <div class="event-header">
+              <h3>{{ event.title }}</h3>
+              <span [class]="'status-badge ' + getStatusClass(event.status)">
+                {{ getStatusLabel(event.status) }}
+              </span>
+            </div>
+            <div class="event-details">
+              <p class="event-date">
+                <strong>Date & Time:</strong> {{ formatDateTime(event.dateTime) }}
+              </p>
+              <p class="event-location">
+                <strong>Location:</strong> {{ event.location }}
+              </p>
+              @if (event.description) {
+                <p class="event-description">{{ event.description }}</p>
+              }
+            </div>
+            <div class="event-actions">
+              <a [routerLink]="['/events', event.id, 'edit']" class="btn-edit">Edit</a>
+              <button type="button" (click)="deleteEvent(event.id)" class="btn-delete">Delete</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

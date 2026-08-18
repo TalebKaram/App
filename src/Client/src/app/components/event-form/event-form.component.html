@@ -1,0 +1,77 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit Event' : 'Create New Event' }}</h2>
+
+  @if (loading && isEditMode) {
+    <div class="loading">Loading event...</div>
+  }
+
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        [class.invalid]="eventForm.get('title')?.invalid && eventForm.get('title')?.touched"
+      />
+      @if (eventForm.get('title')?.invalid && eventForm.get('title')?.touched) {
+        <span class="error-text">Title is required</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="dateTime">Date & Time *</label>
+      <input
+        type="datetime-local"
+        id="dateTime"
+        formControlName="dateTime"
+        [class.invalid]="eventForm.get('dateTime')?.invalid && eventForm.get('dateTime')?.touched"
+      />
+      @if (eventForm.get('dateTime')?.invalid && eventForm.get('dateTime')?.touched) {
+        <span class="error-text">Date & Time is required</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location *</label>
+      <input
+        type="text"
+        id="location"
+        formControlName="location"
+        [class.invalid]="eventForm.get('location')?.invalid && eventForm.get('location')?.touched"
+      />
+      @if (eventForm.get('location')?.invalid && eventForm.get('location')?.touched) {
+        <span class="error-text">Location is required</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="4"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status *</label>
+      <select id="status" formControlName="status">
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="eventForm.invalid || loading" class="btn-submit">
+        {{ isEditMode ? 'Update' : 'Create' }} Event
+      </button>
+      <button type="button" (click)="cancel()" class="btn-cancel">Cancel</button>
+    </div>
+  </form>
+</div>

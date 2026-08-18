@@ -1,0 +1,39 @@
+<div class="filter-container">
+  <h3>Filter Events</h3>
+  <div class="filter-form">
+    <div class="filter-group">
+      <label for="title">Title:</label>
+      <input type="text" id="title" [(ngModel)]="title" placeholder="Search by title" />
+    </div>
+
+    <div class="filter-group">
+      <label for="startDate">Start Date:</label>
+      <input type="datetime-local" id="startDate" [(ngModel)]="startDate" />
+    </div>
+
+    <div class="filter-group">
+      <label for="endDate">End Date:</label>
+      <input type="datetime-local" id="endDate" [(ngModel)]="endDate" />
+    </div>
+
+    <div class="filter-group">
+      <label for="location">Location:</label>
+      <input type="text" id="location" [(ngModel)]="location" placeholder="Search by location" />
+    </div>
+
+    <div class="filter-group">
+      <label for="status">Status:</label>
+      <select id="status" [(ngModel)]="status">
+        <option value="">All</option>
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" (click)="applyFilter()">Apply Filter</button>
+      <button type="button" (click)="clearFilter()">Clear</button>
+    </div>
+  </div>
+</div>
